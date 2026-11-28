@@ -11,6 +11,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 public class UserService implements UserDetailsService {
 
@@ -25,14 +27,23 @@ public class UserService implements UserDetailsService {
     // Вызывается Spring Security при входе
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        User user = users.findByUsername(username)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        User user = getByUsername(username);
 
         return org.springframework.security.core.userdetails.User
                 .withUsername(user.getUsername())
                 .password(user.getPasswordHash())
                 .roles(user.getRole().name())
                 .build();
+    }
+
+    // Текущий пользователь по имени из сессии
+    public User getByUsername(String username) {
+        return users.findByUsername(username)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+    }
+
+    public List<User> findReviewers() {
+        return users.findByRoleOrderByUsernameAsc(Role.REVIEWER);
     }
 
     @Transactional
