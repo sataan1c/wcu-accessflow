@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Systems — AccessFlow</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <h1>Systems</h1>
+    <p>Choose a system and request the access level you need.</p>
+
+    <p th:if="${#lists.isEmpty(systems)}">There are no systems yet.</p>
+
+    <section class="card" th:each="s : ${systems}">
+        <h2 th:text="${s.name}"></h2>
+        <p th:if="${s.description}" th:text="${s.description}"></p>
+        <p>
+            Access levels:
+            <span th:if="${#lists.isEmpty(s.levels)}">none yet</span>
+            <span class="badge" th:each="l : ${s.levels}" th:text="${l.name}"></span>
+        </p>
+        <a class="button" th:unless="${#lists.isEmpty(s.levels)}"
+           th:href="@{/requests/new(systemId=${s.id})}">Request access</a>
+    </section>
+</main>
+</body>
+</html>

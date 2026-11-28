@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Request details — AccessFlow</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <h1>
+        Request #<span th:text="${req.id}"></span>
+        <span class="badge" th:classappend="${req.status.name()}" th:text="${req.status.label}"></span>
+    </h1>
+
+    <table class="details">
+        <tr><th>Applicant</th><td th:text="${req.author.fullName + ' (' + req.author.username + ')'}"></td></tr>
+        <tr><th>System</th><td th:text="${req.system.name}"></td></tr>
+        <tr><th>Access level</th><td th:text="${req.level.name}"></td></tr>
+        <tr><th>End date</th><td th:text="${#temporals.format(req.endDate, 'dd.MM.yyyy')}"></td></tr>
+        <tr><th>Justification</th><td th:text="${req.justification}"></td></tr>
+        <tr><th>Created</th><td th:text="${#temporals.format(req.createdAt, 'dd.MM.yyyy HH:mm')}"></td></tr>
+        <tr th:if="${req.decidedBy}"><th>Decided by</th><td th:text="${req.decidedBy.username}"></td></tr>
+        <tr th:if="${req.decisionReason}"><th>Reason</th><td th:text="${req.decisionReason}"></td></tr>
+    </table>
+
+    <!--/* Действия автора: с черновиком и с ожидающей заявкой */-->
+    <div th:if="${isAuthor and req.draft}">
+        <a class="button" th:href="@{/requests/{id}/edit(id=${req.id})}">Edit</a>
+        <form class="inline" th:action="@{/requests/{id}/submit(id=${req.id})}" method="post">
+            <button type="submit">Submit</button>
+        </form>
+        <form class="inline" th:action="@{/requests/{id}/delete(id=${req.id})}" method="post">
+            <button type="submit">Delete draft</button>
+        </form>
+    </div>
+    <div th:if="${isAuthor and req.submitted}">
+        <form class="inline" th:action="@{/requests/{id}/cancel(id=${req.id})}" method="post">
+            <button type="submit">Cancel request</button>
+        </form>
+    </div>
+
+    <h2>History</h2>
+
+    <p th:if="${#lists.isEmpty(history)}">No actions yet.</p>
+
+    <div class="table-wrap" th:unless="${#lists.isEmpty(history)}">
+        <table>
+            <thead>
+            <tr><th>Date</th><th>User</th><th>Action</th><th>Reason</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="h : ${history}">
+                <td th:text="${#temporals.format(h.createdAt, 'dd.MM.yyyy HH:mm')}"></td>
+                <td th:text="${h.actor.username}"></td>
+                <td th:text="${h.action.label}"></td>
+                <td th:text="${h.reason} ?: '—'"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p><a th:href="@{/requests/my}">Back to my requests</a></p>
+</main>
+</body>
+</html>

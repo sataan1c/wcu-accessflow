@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My requests — AccessFlow</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <h1>My requests</h1>
+
+    <p th:if="${#lists.isEmpty(requests)}">
+        You have no requests yet. <a th:href="@{/systems}">Choose a system</a> to create one.
+    </p>
+
+    <div class="table-wrap" th:unless="${#lists.isEmpty(requests)}">
+        <table>
+            <thead>
+            <tr><th>No.</th><th>System</th><th>Level</th><th>End date</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${requests}">
+                <td th:text="${r.id}"></td>
+                <td th:text="${r.system.name}"></td>
+                <td th:text="${r.level.name}"></td>
+                <td th:text="${#temporals.format(r.endDate, 'dd.MM.yyyy')}"></td>
+                <td><span class="badge" th:classappend="${r.status.name()}" th:text="${r.status.label}"></span></td>
+                <td>
+                    <a th:href="@{/requests/{id}(id=${r.id})}">Details</a>
+                    <a th:if="${r.draft}" th:href="@{/requests/{id}/edit(id=${r.id})}">Edit</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>My access</h2>
+
+    <p th:if="${#lists.isEmpty(grants)}">You have no access yet.</p>
+
+    <div class="table-wrap" th:unless="${#lists.isEmpty(grants)}">
+        <table>
+            <thead>
+            <tr><th>System</th><th>Level</th><th>Expires on</th><th>State</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="g : ${grants}">
+                <td th:text="${g.request.system.name}"></td>
+                <td th:text="${g.request.level.name}"></td>
+                <td th:text="${#temporals.format(g.expiresOn, 'dd.MM.yyyy')}"></td>
+                <td><span class="badge" th:classappend="${g.state.name()}" th:text="${g.state.label}"></span></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

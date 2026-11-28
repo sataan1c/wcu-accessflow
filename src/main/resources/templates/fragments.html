@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+
+<!--/* Общее меню и сообщения; подключается на каждой странице */-->
+<header th:fragment="header">
+    <nav class="topbar">
+        <a class="logo" th:href="@{/systems}">AccessFlow</a>
+        <a th:href="@{/systems}">Systems</a>
+        <a th:href="@{/requests/my}">My requests</a>
+        <a th:if="${navReviewer}" th:href="@{/review}">Review</a>
+        <a th:if="${navAdmin}" th:href="@{/admin/systems}">Admin</a>
+        <span class="who" th:text="${navUser}"></span>
+        <form class="inline" th:action="@{/logout}" method="post">
+            <button type="submit">Sign out</button>
+        </form>
+    </nav>
+    <p class="alert success" th:if="${success}" th:text="${success}"></p>
+    <p class="alert error" th:if="${error}" th:text="${error}"></p>
+</header>
+
+</body>
+</html>

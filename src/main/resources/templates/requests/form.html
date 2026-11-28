@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Access request — AccessFlow</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <h1>Access request</h1>
+    <p>System: <strong th:text="${system.name}"></strong></p>
+
+    <form th:action="@{${formAction}}" th:object="${form}" method="post">
+        <input type="hidden" name="systemId" th:value="${system.id}">
+
+        <p>
+            <label>Access level
+                <select th:field="*{levelId}">
+                    <option th:each="l : ${system.levels}" th:value="${l.id}" th:text="${l.name}"></option>
+                </select>
+            </label>
+            <span class="field-error" th:if="${#fields.hasErrors('levelId')}" th:errors="*{levelId}"></span>
+        </p>
+        <p>
+            <label>Justification
+                <textarea th:field="*{justification}" rows="4" maxlength="1000"></textarea>
+            </label>
+            <span class="field-error" th:if="${#fields.hasErrors('justification')}" th:errors="*{justification}"></span>
+        </p>
+        <p>
+            <label>End date
+                <input type="date" th:field="*{endDate}" th:attr="min=${minDate},max=${maxDate}">
+            </label>
+            <small>From 1 to 30 days from today.</small>
+            <span class="field-error" th:if="${#fields.hasErrors('endDate')}" th:errors="*{endDate}"></span>
+        </p>
+
+        <button type="submit" name="action" value="draft">Save draft</button>
+        <button type="submit" name="action" value="submit">Submit</button>
+    </form>
+
+    <p><a th:href="@{/requests/my}">Back to my requests</a></p>
+</main>
+</body>
+</html>

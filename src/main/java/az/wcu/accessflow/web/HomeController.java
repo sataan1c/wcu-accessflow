@@ -1,17 +1,14 @@
 package az.wcu.accessflow.web;
 
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-
-import java.security.Principal;
 
 @Controller
 public class HomeController {
 
+    // Главная страница — каталог систем
     @GetMapping("/")
-    public String home(Principal principal, Model model) {
-        model.addAttribute("username", principal.getName()); // из сессии, не из URL
-        return "home";
+    public String home() {
+        return "redirect:/systems";
     }
 }

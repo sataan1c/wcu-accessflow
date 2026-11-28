@@ -18,10 +18,11 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/login", "/register", "/css/**", "/error").permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/review/**").hasRole("REVIEWER")
                         .anyRequest().authenticated())        // всё остальное — только после входа
                 .formLogin(form -> form
                         .loginPage("/login")                  // наша страница вместо стандартной
-                        .defaultSuccessUrl("/", true)
+                        .defaultSuccessUrl("/systems", true)
                         .permitAll())
                 .logout(logout -> logout
                         .logoutSuccessUrl("/login?logout")
