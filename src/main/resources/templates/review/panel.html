@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Review panel — AccessFlow</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <h1>Review panel</h1>
+
+    <p th:if="${#lists.isEmpty(systems)}">You are not assigned to any system yet.</p>
+    <p th:unless="${#lists.isEmpty(systems)}">
+        Your systems:
+        <span class="badge" th:each="s : ${systems}" th:text="${s.name}"></span>
+    </p>
+
+    <p th:if="${#lists.isEmpty(requests)}">There are no pending requests.</p>
+
+    <div class="table-wrap" th:unless="${#lists.isEmpty(requests)}">
+        <table>
+            <thead>
+            <tr><th>No.</th><th>Applicant</th><th>System</th><th>Level</th><th>End date</th><th>Decision</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${requests}">
+                <td><a th:href="@{/requests/{id}(id=${r.id})}" th:text="${r.id}"></a></td>
+                <td th:text="${r.author.username}"></td>
+                <td th:text="${r.system.name}"></td>
+                <td th:text="${r.level.name}"></td>
+                <td th:text="${#temporals.format(r.endDate, 'dd.MM.yyyy')}"></td>
+                <td>
+                    <form class="inline" th:action="@{/review/{id}/approve(id=${r.id})}" method="post">
+                        <button type="submit">Approve</button>
+                    </form>
+                    <form class="inline" th:action="@{/review/{id}/reject(id=${r.id})}" method="post">
+                        <input type="text" name="reason" placeholder="Reason" maxlength="500" required>
+                        <button type="submit">Reject</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>
