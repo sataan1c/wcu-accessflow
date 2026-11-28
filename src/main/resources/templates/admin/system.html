@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin: system — AccessFlow</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <h1>
+        <span th:text="${system.name}"></span>
+        <span class="badge" th:if="${system.archived}">Archived</span>
+    </h1>
+
+    <h2>Details</h2>
+    <form th:action="@{/admin/systems/{id}(id=${system.id})}" method="post">
+        <p><label>Name <input type="text" name="name" th:value="${system.name}" maxlength="100" required></label></p>
+        <p><label>Description <input type="text" name="description" th:value="${system.description}" maxlength="500"></label></p>
+        <button type="submit">Save</button>
+    </form>
+
+    <h2>Access levels</h2>
+    <p th:if="${#lists.isEmpty(system.levels)}">No levels yet.</p>
+    <ul>
+        <li th:each="l : ${system.levels}">
+            <span th:text="${l.name}"></span>
+            <form class="inline" th:action="@{/admin/levels/{id}/delete(id=${l.id})}" method="post">
+                <button type="submit">Delete</button>
+            </form>
+        </li>
+    </ul>
+    <form th:action="@{/admin/systems/{id}/levels(id=${system.id})}" method="post">
+        <label>New level <input type="text" name="name" maxlength="100" required></label>
+        <button type="submit">Add level</button>
+    </form>
+
+    <h2>Reviewers</h2>
+    <p th:if="${#lists.isEmpty(system.reviewers)}">No reviewers assigned.</p>
+    <ul>
+        <li th:each="a : ${system.reviewers}">
+            <span th:text="${a.reviewer.fullName + ' (' + a.reviewer.username + ')'}"></span>
+            <form class="inline" th:action="@{/admin/reviewers/{id}/delete(id=${a.id})}" method="post">
+                <button type="submit">Remove</button>
+            </form>
+        </li>
+    </ul>
+    <form th:action="@{/admin/systems/{id}/reviewers(id=${system.id})}" method="post">
+        <label>Assign reviewer
+            <select name="userId">
+                <option th:each="u : ${allReviewers}" th:value="${u.id}"
+                        th:text="${u.fullName + ' (' + u.username + ')'}"></option>
+            </select>
+        </label>
+        <button type="submit">Assign</button>
+    </form>
+
+    <h2>Archive or delete</h2>
+    <p>A system that has requests cannot be deleted, only archived. An archived system does not accept new requests.</p>
+    <form class="inline" th:unless="${system.archived}"
+          th:action="@{/admin/systems/{id}/archive(id=${system.id})}" method="post">
+        <button type="submit">Archive</button>
+    </form>
+    <form class="inline" th:if="${system.archived}"
+          th:action="@{/admin/systems/{id}/restore(id=${system.id})}" method="post">
+        <button type="submit">Restore</button>
+    </form>
+    <form class="inline" th:action="@{/admin/systems/{id}/delete(id=${system.id})}" method="post">
+        <button type="submit">Delete</button>
+    </form>
+
+    <p><a th:href="@{/admin/systems}">Back to all systems</a></p>
+</main>
+</body>
+</html>

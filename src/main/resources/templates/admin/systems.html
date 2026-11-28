@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin: systems — AccessFlow</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <h1>Admin: systems</h1>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+            <tr><th>Name</th><th>Levels</th><th>Reviewers</th><th>State</th><th></th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="s : ${systems}">
+                <td th:text="${s.name}"></td>
+                <td><span class="badge" th:each="l : ${s.levels}" th:text="${l.name}"></span></td>
+                <td><span class="badge" th:each="a : ${s.reviewers}" th:text="${a.reviewer.username}"></span></td>
+                <td th:text="${s.archived} ? 'Archived' : 'Active'"></td>
+                <td><a th:href="@{/admin/systems/{id}(id=${s.id})}">Manage</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>New system</h2>
+    <form th:action="@{/admin/systems}" method="post">
+        <p><label>Name <input type="text" name="name" maxlength="100" required></label></p>
+        <p><label>Description <input type="text" name="description" maxlength="500"></label></p>
+        <button type="submit">Create system</button>
+    </form>
+</main>
+</body>
+</html>
