@@ -10,6 +10,7 @@
         <a th:href="@{/requests/my}">My requests</a>
         <a th:if="${navReviewer}" th:href="@{/review}">Review</a>
         <a th:if="${navAdmin}" th:href="@{/admin/systems}">Admin</a>
+        <a th:if="${navAdmin}" th:href="@{/admin/grants}">Grants</a>
         <span class="who" th:text="${navUser}"></span>
         <form class="inline" th:action="@{/logout}" method="post">
             <button type="submit">Sign out</button>

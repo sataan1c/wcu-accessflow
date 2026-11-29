@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin: access grants — AccessFlow</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <h1>Admin: access grants</h1>
+
+    <p th:if="${#lists.isEmpty(grants)}">No access has been granted yet.</p>
+
+    <div class="table-wrap" th:unless="${#lists.isEmpty(grants)}">
+        <table>
+            <thead>
+            <tr><th>No.</th><th>Request</th><th>User</th><th>System</th><th>Level</th><th>Expires on</th><th>State</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="g : ${grants}">
+                <td th:text="${g.id}"></td>
+                <td><a th:href="@{/requests/{id}(id=${g.request.id})}" th:text="${g.request.id}"></a></td>
+                <td th:text="${g.request.author.username}"></td>
+                <td th:text="${g.request.system.name}"></td>
+                <td th:text="${g.request.level.name}"></td>
+                <td th:text="${#temporals.format(g.expiresOn, 'dd.MM.yyyy')}"></td>
+                <td>
+                    <span class="badge" th:classappend="${g.state.name()}" th:text="${g.state.label}"></span>
+                </td>
+                <td>
+                    <form class="inline" th:if="${g.state.name() == 'ACTIVE'}"
+                          th:action="@{/admin/grants/{id}/suspend(id=${g.id})}" method="post">
+                        <input type="text" name="reason" placeholder="Reason" maxlength="500" required>
+                        <button type="submit">Suspend</button>
+                    </form>
+                    <span th:if="${g.state.name() == 'SUSPENDED'}" th:text="${g.suspendReason}"></span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

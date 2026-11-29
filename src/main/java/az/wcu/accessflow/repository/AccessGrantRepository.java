@@ -15,6 +15,8 @@ public interface AccessGrantRepository extends JpaRepository<AccessGrant, Long> 
 
     boolean existsByRequest(AccessRequest request);
 
+    List<AccessGrant> findAllByOrderByIdDesc();
+
     @Query("select g from AccessGrant g where g.request.author = :author order by g.id desc")
     List<AccessGrant> findByAuthor(@Param("author") User author);
 
