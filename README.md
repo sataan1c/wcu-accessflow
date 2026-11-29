@@ -52,8 +52,12 @@ New users who register through the sign-up page always become applicants.
 - **Əbdül Zeynalov** — database design and the ER diagram.
 - **Mehriban Orucova** — UI design and the screen sketches.
 
-We test and check the final version together. Each member commits from their
-own GitHub account, so the commit history shows who did what.
+We test and check the final version together.
+
+A note on the commit history: the week 2 work was committed from Rasul's
+GitHub account. Mehriban sent her part (the stylesheet) and Əbdül sent his
+part (the database design and ER diagram check).
+
 
 ## Documentation
 
