@@ -1,0 +1,150 @@
+/* AccessFlow: shared styles for all pages */
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #1f2933;
+    background: #f4f6f9;
+}
+
+a { color: #2f6fab; }
+a:hover { color: #1f4e79; }
+
+h1 { font-size: 1.7rem; margin: 0 0 16px; }
+h2 { font-size: 1.25rem; margin: 28px 0 12px; }
+
+small { color: #6b7785; }
+
+/* Top menu */
+.topbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    padding: 12px 24px;
+    background: #1f4e79;
+    color: #fff;
+}
+.topbar a { color: #dbe8f5; text-decoration: none; }
+.topbar a:hover { color: #fff; text-decoration: underline; }
+.topbar .logo { color: #fff; font-weight: 700; font-size: 1.15rem; margin-right: 12px; }
+.topbar .who { margin-left: auto; color: #dbe8f5; }
+.topbar button { background: #fff; color: #1f4e79; padding: 5px 12px; }
+.topbar button:hover { background: #e4eef8; }
+
+/* Main content column */
+.container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+
+/* Messages */
+.alert {
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+}
+.alert.success { background: #e6f4ea; border-color: #b7dfc2; color: #1e6b34; }
+.alert.error { background: #fdecea; border-color: #f5c2bd; color: #a1261c; }
+header .alert {
+    width: calc(100% - 32px);
+    max-width: 928px;
+    margin: 16px auto 0;
+}
+
+/* Cards (systems list) */
+.card {
+    background: #fff;
+    border: 1px solid #dde3ea;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+}
+.card h2 { margin-top: 0; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; background: #fff; border: 1px solid #dde3ea; border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #e8edf2; vertical-align: middle; }
+th { background: #eef2f7; font-weight: 600; font-size: 0.9rem; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #f8fafc; }
+
+/* Request details table */
+table.details { width: auto; margin-bottom: 20px; background: #fff; border: 1px solid #dde3ea; border-radius: 10px; }
+table.details th { background: #eef2f7; width: 160px; }
+table.details tr:hover { background: none; }
+
+/* Badges: levels, systems, statuses */
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    margin: 0 4px 2px 0;
+    border-radius: 999px;
+    background: #e3ecf5;
+    color: #1f4e79;
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+.badge.DRAFT { background: #e8ebef; color: #4a5560; }
+.badge.SUBMITTED { background: #fff1d6; color: #8a5a00; }
+.badge.APPROVED, .badge.ACTIVE { background: #dff3e4; color: #1e6b34; }
+.badge.REJECTED, .badge.SUSPENDED { background: #fbe3e0; color: #a1261c; }
+.badge.CANCELLED, .badge.EXPIRED { background: #e8ebef; color: #4a5560; }
+h1 .badge { font-size: 0.9rem; vertical-align: middle; margin-left: 8px; }
+
+/* Buttons */
+button, .button {
+    display: inline-block;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #2f6fab;
+    color: #fff;
+    font: inherit;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+button:hover, .button:hover { background: #1f4e79; color: #fff; }
+
+form.inline { display: inline; margin-right: 6px; }
+form.inline input[type="text"] { width: 170px; display: inline-block; padding: 6px 8px; }
+
+/* Forms */
+label { display: block; font-weight: 500; }
+input[type="text"], input[type="password"], input[type="date"], select, textarea {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin-top: 4px;
+    padding: 8px 10px;
+    border: 1px solid #c3ccd6;
+    border-radius: 6px;
+    background: #fff;
+    font: inherit;
+}
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid #9cc2e6;
+    border-color: #2f6fab;
+}
+.field-error { display: block; margin-top: 4px; color: #a1261c; font-size: 0.88rem; }
+
+/* Sign-in and register pages: no top menu and no container */
+body > h1, body > p, body > form {
+    width: calc(100% - 32px);
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+}
+body > h1 { margin-top: 60px; text-align: center; font-size: 1.5rem; }
+body > form {
+    background: #fff;
+    border: 1px solid #dde3ea;
+    border-radius: 10px;
+    padding: 20px;
+}
+body > form input[type="text"], body > form input[type="password"] { max-width: none; }
+body > form button { width: 100%; margin-top: 6px; }
+body > p { text-align: center; }
