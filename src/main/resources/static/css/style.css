@@ -42,14 +42,13 @@ body:has(> header) {
     background: rgba(37, 37, 37, 0.63);
     border: 2.5px solid var(--teal);
     border-radius: 12px;
-    overflow: hidden;
 }
 
 a { color: var(--teal); }
 a:hover { color: #7ae6d3; }
 
-h1 { font: 400 34px/1.2 var(--mono); color: var(--heading); margin: 0 0 8px; text-transform: lowercase; }
-h2 { font: 400 24px/1.2 var(--mono); color: var(--heading); margin: 28px 0 8px; text-transform: lowercase; }
+h1 { font: 400 34px/1.2 var(--mono); color: var(--heading); margin: 0 0 8px; }
+h2 { font: 400 24px/1.2 var(--mono); color: var(--heading); margin: 28px 0 8px; }
 p { margin: 0 0 14px; }
 small { color: var(--muted); }
 strong { color: var(--heading); }
@@ -64,7 +63,7 @@ strong { color: var(--heading); }
     padding: 8px 30px;
     border-bottom: 1px solid var(--teal-dark);
 }
-.topbar a { font: 400 18px var(--mono); color: #858585; text-decoration: none; text-transform: lowercase; }
+.topbar a { font: 400 18px var(--mono); color: #858585; text-decoration: none; }
 .topbar a:hover { color: var(--teal); }
 .topbar .logo { font-weight: 700; font-size: 20px; letter-spacing: 3px; color: var(--teal); text-transform: uppercase; margin-right: 18px; }
 .topbar .who { margin-left: auto; font: 700 19px var(--sans); color: #9a9a9a; }
@@ -75,7 +74,6 @@ strong { color: var(--heading); }
     background: none;
     color: #858585;
     font: 700 19px var(--sans);
-    text-transform: lowercase;
 }
 .topbar button:hover { background: none; color: var(--teal); }
 
@@ -108,7 +106,7 @@ th {
     text-align: left;
     font: 400 15px var(--mono);
     color: var(--teal);
-    text-transform: lowercase;
+   
     border-bottom: 1px solid var(--teal-dark);
 }
 td { padding: 12px; vertical-align: middle; border-bottom: 1px solid var(--line); }
@@ -128,7 +126,6 @@ table.details tr:hover { background: none; }
     color: var(--muted);
     border: 1px solid #6b6b6b;
     border-radius: 12px;
-    text-transform: lowercase;
 }
 .badge.SUBMITTED { color: var(--amber); border-color: var(--amber); }
 .badge.APPROVED, .badge.ACTIVE { color: var(--teal); border-color: var(--teal); }
@@ -142,7 +139,7 @@ button, .button {
     font: 700 19px var(--sans);
     color: #9a9a9a;
     text-decoration: none;
-    text-transform: lowercase;
+   
     background: rgba(56, 56, 56, 0.7);
     border: 1px solid rgba(118, 155, 149, 0.7);
     border-radius: 10px;
@@ -155,7 +152,7 @@ form.inline { display: inline; margin-right: 8px; }
 form.inline input[type="text"] { width: 170px; display: inline-block; padding: 7px 10px; margin: 0 4px 0 0; font-size: 16px; }
 
 /* Forms */
-label { display: block; margin: 16px 0 7px; font: 400 17px var(--mono); color: #9a9a9a; text-transform: lowercase; }
+label { display: block; margin: 16px 0 7px; font: 400 17px var(--mono); color: #9a9a9a; }
 input[type="text"], input[type="password"], input[type="date"], select, textarea {
     display: block;
     width: 100%;
@@ -181,7 +178,6 @@ body:not(:has(> header)) {
     background: rgba(37, 37, 37, 0.63);
     border: 2.5px solid var(--teal);
     border-radius: 12px;
-    overflow: hidden;
 }
 body:not(:has(> header)) > h1 {
     margin: 0 -40px 26px;
