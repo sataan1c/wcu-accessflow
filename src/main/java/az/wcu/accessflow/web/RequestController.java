@@ -73,7 +73,7 @@ public class RequestController {
         }
         AccessRequest saved;
         try {
-            saved = requestService.createDraft(principal.getName(), form);
+            saved = requestService.createDraft(principal.getName(), systemId, form);
         } catch (RuleViolationException e) {
             model.addAttribute("error", e.getMessage());
             fillForm(model, system, "/requests");

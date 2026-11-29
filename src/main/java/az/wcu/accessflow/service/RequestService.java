@@ -91,9 +91,10 @@ public class RequestService {
     }
 
     @Transactional
-    public AccessRequest createDraft(String username, RequestForm form) {
+    public AccessRequest createDraft(String username, Long systemId, RequestForm form) {
         User author = userService.getByUsername(username);
         AccessLevel level = usableLevel(form.getLevelId());
+        checkLevelBelongsTo(level, systemId);
         checkEndDate(form.getEndDate());
         return requests.save(new AccessRequest(author, level, form.getJustification().trim(), form.getEndDate()));
     }
@@ -102,6 +103,7 @@ public class RequestService {
     public AccessRequest updateDraft(String username, Long id, RequestForm form) {
         AccessRequest request = getOwnDraft(username, id);
         AccessLevel level = usableLevel(form.getLevelId());
+        checkLevelBelongsTo(level, request.getSystem().getId());
         checkEndDate(form.getEndDate());
         request.edit(level, form.getJustification().trim(), form.getEndDate());
         return request;
@@ -167,6 +169,13 @@ public class RequestService {
             throw new RuleViolationException("This system is archived and does not accept new requests");
         }
         return level;
+    }
+
+    // The access level must belong to the system the request is made for
+    private void checkLevelBelongsTo(AccessLevel level, Long systemId) {
+        if (!level.getSystem().getId().equals(systemId)) {
+            throw new RuleViolationException("This access level does not belong to the selected system");
+        }
     }
 
     // Конечная дата: от завтра до сегодня + 30 дней
