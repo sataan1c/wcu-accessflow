@@ -79,7 +79,7 @@ public class ReportController {
                     cell(r.getAuthor().getUsername()),
                     cell(r.getSystem().getName()),
                     cell(r.getLevel().getName()),
-                    cell(r.getStatus()),
+                    cell(r.getStatus().getLabel()),
                     cell(r.getCreatedAt().format(CREATED_FORMAT)),
                     cell(r.getEndDate())
             )).append("\r\n");
