@@ -11,15 +11,7 @@
 <main class="container">
     <h1>All requests</h1>
 
-    <!--/*
-        Здесь будет форма поиска и фильтров (GET /requests). Имена полей:
-          q        — номер заявки или имя пользователя (text)
-          systemId — система (select, список в ${systems})
-          status   — статус (select, список в ${statuses}, значение = status.name(), текст = status.label)
-          from, to — даты создания (input type="date")
-        Текущие значения лежат в ${filter}, например th:value="${filter.q}".
-        Пока фильтры можно проверить через адрес: /requests?status=SUBMITTED&systemId=1
-    */-->
+    <div th:replace="~{filters :: form('/requests')}"></div>
 
     <p th:text="|Found: ${#lists.size(requests)}|"></p>
 

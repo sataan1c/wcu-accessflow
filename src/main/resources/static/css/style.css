@@ -192,6 +192,44 @@ body:not(:has(> header)) > p { margin-top: 20px; }
 body:not(:has(> header)) input[type="text"],
 body:not(:has(> header)) input[type="password"] { max-width: none; }
 
+/* ===== Mehriban: filters form (feature 7) ===== */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px 16px;
+    margin: 8px 0 22px;
+    padding: 14px 20px 16px;
+    background: rgba(56, 56, 56, 0.45);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+.filters label { margin: 0; font-size: 15px; }
+.filters input[type="text"],
+.filters input[type="date"],
+.filters select {
+    width: auto;
+    min-width: 150px;
+    margin-top: 5px;
+    padding: 7px 10px;
+    font-size: 17px;
+}
+.filters input[type="text"] { min-width: 190px; }
+.filters .filter-actions { display: flex; align-items: center; gap: 14px; }
+.filters button { padding: 7px 22px; }
+
+/* ===== Mehriban: stat cards for the report page ===== */
+.stats { display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0 24px; }
+.stat {
+    flex: 1 1 200px;
+    padding: 16px 22px;
+    background: rgba(56, 56, 56, 0.45);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+.stat-label { display: block; font: 400 15px var(--mono); color: var(--muted); }
+.stat-value { display: block; margin-top: 4px; font: 700 40px/1.1 var(--sans); color: var(--teal); }
+
 /* Phones */
 @media (max-width: 700px) {
     body:has(> header) { margin: 0; border-radius: 0; border-width: 0; min-height: 100vh; }
@@ -204,4 +242,10 @@ body:not(:has(> header)) input[type="password"] { max-width: none; }
     .card .button { position: static; transform: none; margin: 4px 0 8px; }
     h1 { font-size: 28px; }
     th, td { padding: 8px 8px; }
+    /* Mehriban: filters in a column on phones */
+    .filters { flex-direction: column; align-items: stretch; padding: 14px; }
+    .filters input[type="text"],
+    .filters input[type="date"],
+    .filters select { width: 100%; min-width: 0; max-width: none; }
+    .stat-value { font-size: 32px; }
 }

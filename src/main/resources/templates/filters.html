@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<form th:fragment="form(action)" th:action="@{${action}}" method="get" class="filters">
+
+    <label class="filter-field">
+        <span>Search</span>
+        <input type="text" name="q" placeholder="No. or user"
+               th:value="${filter.q}">
+    </label>
+
+    <label class="filter-field">
+        <span>System</span>
+        <select name="systemId">
+            <option value="">All</option>
+            <option th:each="s : ${systems}"
+                    th:value="${s.id}"
+                    th:text="${s.name}"
+                    th:selected="${filter.systemId == s.id}">System</option>
+        </select>
+    </label>
+
+    <label class="filter-field">
+        <span>Status</span>
+        <select name="status">
+            <option value="">All</option>
+            <option th:each="st : ${statuses}"
+                    th:value="${st.name()}"
+                    th:text="${st.label}"
+                    th:selected="${filter.status == st}">Status</option>
+        </select>
+    </label>
+
+    <label class="filter-field">
+        <span>From</span>
+        <input type="date" name="from" th:value="${filter.from}">
+    </label>
+
+    <label class="filter-field">
+        <span>To</span>
+        <input type="date" name="to" th:value="${filter.to}">
+    </label>
+
+    <div class="filter-actions">
+        <button type="submit">Filter</button>
+        <a th:href="@{${action}}" class="filter-reset">Reset</a>
+    </div>
+
+</form>
+
+</body>
+</html>
