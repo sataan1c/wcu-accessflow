@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>All requests — AccessFlow</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments :: header}"></header>
+<main class="container">
+    <h1>All requests</h1>
+
+    <!--/*
+        Здесь будет форма поиска и фильтров (GET /requests). Имена полей:
+          q        — номер заявки или имя пользователя (text)
+          systemId — система (select, список в ${systems})
+          status   — статус (select, список в ${statuses}, значение = status.name(), текст = status.label)
+          from, to — даты создания (input type="date")
+        Текущие значения лежат в ${filter}, например th:value="${filter.q}".
+        Пока фильтры можно проверить через адрес: /requests?status=SUBMITTED&systemId=1
+    */-->
+
+    <p th:text="|Found: ${#lists.size(requests)}|"></p>
+
+    <p th:if="${#lists.isEmpty(requests)}">No requests match these conditions.</p>
+
+    <div class="table-wrap" th:unless="${#lists.isEmpty(requests)}">
+        <table>
+            <thead>
+            <tr><th>No.</th><th>Applicant</th><th>System</th><th>Level</th><th>Created</th><th>End date</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${requests}">
+                <td><a th:href="@{/requests/{id}(id=${r.id})}" th:text="${r.id}"></a></td>
+                <td th:text="${r.author.username}"></td>
+                <td th:text="${r.system.name}"></td>
+                <td th:text="${r.level.name}"></td>
+                <td th:text="${#temporals.format(r.createdAt, 'dd.MM.yyyy')}"></td>
+                <td th:text="${#temporals.format(r.endDate, 'dd.MM.yyyy')}"></td>
+                <td><span class="badge" th:classappend="${r.status.name()}" th:text="${r.status.label}"></span></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

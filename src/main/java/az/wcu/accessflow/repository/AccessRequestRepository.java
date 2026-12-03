@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public interface AccessRequestRepository extends JpaRepository<AccessRequest, Long> {
@@ -35,4 +36,32 @@ public interface AccessRequestRepository extends JpaRepository<AccessRequest, Lo
     List<AccessRequest> findForReview(@Param("status") RequestStatus status,
                                       @Param("systems") List<ApplicationSystem> systems,
                                       @Param("reviewer") User reviewer);
+
+    // Поиск с учётом прав. Пользователь видит:
+    //  - свои заявки (включая черновики);
+    //  - админ: все заявки, кроме чужих черновиков;
+    //  - согласующий: заявки по своим системам, кроме черновиков.
+    // Фильтр со значением null не применяется
+    @Query("select r from AccessRequest r "
+            + "where (r.author = :user "
+            + "       or (r.status <> :draft and (:admin = true "
+            + "           or exists (select sr.id from SystemReviewer sr "
+            + "                      where sr.system = r.level.system and sr.reviewer = :user)))) "
+            + "and (:number is null or r.id = :number) "
+            + "and (:name is null or lower(r.author.username) like :name "
+            + "     or lower(r.author.fullName) like :name) "
+            + "and (:systemId is null or r.level.system.id = :systemId) "
+            + "and (:status is null or r.status = :status) "
+            + "and (:fromTime is null or r.createdAt >= :fromTime) "
+            + "and (:toTime is null or r.createdAt < :toTime) "
+            + "order by r.id desc")
+    List<AccessRequest> search(@Param("user") User user,
+                               @Param("admin") boolean admin,
+                               @Param("draft") RequestStatus draft,
+                               @Param("number") Long number,
+                               @Param("name") String name,
+                               @Param("systemId") Long systemId,
+                               @Param("status") RequestStatus status,
+                               @Param("fromTime") LocalDateTime fromTime,
+                               @Param("toTime") LocalDateTime toTime);
 }

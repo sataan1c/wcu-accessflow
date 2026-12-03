@@ -2,7 +2,9 @@ package az.wcu.accessflow.web;
 
 import az.wcu.accessflow.domain.AccessRequest;
 import az.wcu.accessflow.domain.ApplicationSystem;
+import az.wcu.accessflow.domain.RequestStatus;
 import az.wcu.accessflow.service.CatalogService;
+import az.wcu.accessflow.service.RequestFilter;
 import az.wcu.accessflow.service.RequestService;
 import az.wcu.accessflow.service.RuleViolationException;
 import jakarta.validation.Valid;
@@ -18,6 +20,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.security.Principal;
 import java.time.LocalDate;
+import java.util.List;
 
 @Controller
 public class RequestController {
@@ -28,6 +31,22 @@ public class RequestController {
     public RequestController(RequestService requestService, CatalogService catalog) {
         this.requestService = requestService;
         this.catalog = catalog;
+    }
+
+    // Все заявки, которые пользователь имеет право видеть, с поиском и фильтрами.
+    // Админ видит всё, согласующий — свои системы, заявитель — свои заявки
+    @GetMapping("/requests")
+    public String list(@ModelAttribute("filter") RequestFilter filter, Principal principal, Model model) {
+        try {
+            model.addAttribute("requests", requestService.search(principal.getName(), filter));
+        } catch (RuleViolationException e) {
+            model.addAttribute("error", e.getMessage());
+            model.addAttribute("requests", List.of());
+        }
+        // Для формы фильтров (выпадающие списки)
+        model.addAttribute("systems", catalog.allSystems());
+        model.addAttribute("statuses", RequestStatus.values());
+        return "requests/list";
     }
 
     // Мои заявки и мои доступы

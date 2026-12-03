@@ -21,6 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 // Заявки со стороны заявителя: черновик, отправка, отмена, просмотр
@@ -56,6 +57,36 @@ public class RequestService {
 
     public List<AccessGrant> myGrants(String username) {
         return grants.findByAuthor(userService.getByUsername(username));
+    }
+
+    // Список заявок с поиском и фильтрами. Права те же, что при просмотре по ссылке (getForView).
+    // Этот же метод можно использовать для отчёта и CSV, чтобы цифры совпадали со списком
+    public List<AccessRequest> search(String username, RequestFilter filter) {
+        User user = userService.getByUsername(username);
+
+        LocalDate from = filter.getFrom();
+        LocalDate to = filter.getTo();
+        if (from != null && to != null && from.isAfter(to)) {
+            throw new RuleViolationException("The 'from' date must not be after the 'to' date");
+        }
+
+        // Одно поле поиска: цифры = номер заявки, иначе часть имени пользователя
+        Long number = null;
+        String name = null;
+        String q = filter.getQ() == null ? "" : filter.getQ().trim();
+        if (!q.isEmpty()) {
+            if (q.matches("\\d{1,18}")) {
+                number = Long.parseLong(q);
+            } else {
+                name = "%" + q.toLowerCase() + "%";
+            }
+        }
+
+        LocalDateTime fromTime = from == null ? null : from.atStartOfDay();
+        LocalDateTime toTime = to == null ? null : to.plusDays(1).atStartOfDay(); // весь день "to" входит
+
+        return requests.search(user, user.getRole() == Role.ADMIN, RequestStatus.DRAFT,
+                number, name, filter.getSystemId(), filter.getStatus(), fromTime, toTime);
     }
 
     public List<RequestHistory> historyOf(AccessRequest request) {

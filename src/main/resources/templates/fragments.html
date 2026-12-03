@@ -8,6 +8,7 @@
         <a class="logo" th:href="@{/systems}">AccessFlow</a>
         <a th:href="@{/systems}">Systems</a>
         <a th:href="@{/requests/my}">My requests</a>
+        <a th:if="${navReviewer or navAdmin}" th:href="@{/requests}">All requests</a>
         <a th:if="${navReviewer}" th:href="@{/review}">Review</a>
         <a th:if="${navAdmin}" th:href="@{/admin/systems}">Admin</a>
         <a th:if="${navAdmin}" th:href="@{/admin/grants}">Grants</a>
