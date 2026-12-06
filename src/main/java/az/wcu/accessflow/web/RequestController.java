@@ -95,7 +95,9 @@ public class RequestController {
             saved = requestService.createDraft(principal.getName(), systemId, form);
         } catch (RuleViolationException e) {
             model.addAttribute("error", e.getMessage());
-            fillForm(model, system, "/requests");
+            // После ошибки транзакция откатилась и Hibernate очистил сессию,
+            // поэтому систему загружаем заново, иначе её уровни не прочитать
+            fillForm(model, catalog.getSystem(systemId), "/requests");
             return "requests/form";
         }
         return afterSave(saved, action, principal, ra);
@@ -133,6 +135,7 @@ public class RequestController {
             return "redirect:/requests/" + id;
         }
         ApplicationSystem system = request.getSystem();
+        Long systemId = system.getId();
         if (result.hasErrors()) {
             fillForm(model, system, "/requests/" + id);
             return "requests/form";
@@ -142,7 +145,8 @@ public class RequestController {
             saved = requestService.updateDraft(principal.getName(), id, form);
         } catch (RuleViolationException e) {
             model.addAttribute("error", e.getMessage());
-            fillForm(model, system, "/requests/" + id);
+            // Как и при создании: после отката систему загружаем заново
+            fillForm(model, catalog.getSystem(systemId), "/requests/" + id);
             return "requests/form";
         }
         return afterSave(saved, action, principal, ra);
